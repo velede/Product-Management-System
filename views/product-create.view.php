@@ -7,6 +7,10 @@
 </head>
 <body>
     <div class="container">
+        <div class="header">
+            <h1>Product Management System</h1>
+
+        </div>
         <form class="form-group" method="POST">
             <label for="name">Name (max. 100 characters)</label>
             <div>
@@ -75,9 +79,13 @@
             </div>
             <br>
 
-            <p>
+            <div class="align-left">
+                <a href="/" class="btn-back-to-products">Back to products</a>
+            </div>
+
+            <div class="align-right">
                     <button class="btn" type="submit">Create</button>
-            </p>
+            </div>
         
     </form>
 

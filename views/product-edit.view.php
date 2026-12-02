@@ -7,6 +7,10 @@
 </head>
 <body>
     <div class="container">
+        <div class="header">
+            <h1>Product Management System</h1>
+
+        </div>
         <form class="form-group" method="POST" enctype="multipart/form-data">
             <label for="name">Name (max. 100 characters)</label>
             <div>
@@ -93,6 +97,10 @@
             <p>
                 <button class="btn" type="submit">Update</button>
             </p>
+
+            <div>
+                <a href="/product?id=<?= (int) $product['id'] ?>" class="btn-back-to-products">Back to product</a>
+            </div>
         </form>
     </div>
 </body>
