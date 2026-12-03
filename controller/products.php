@@ -39,5 +39,16 @@ $statement->execute();
 
 $products = $statement->fetchAll();
 
+if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
+    header('Content-Type: application/json; charset=utf-8');
+    echo json_encode([
+        'products' => $products,
+        'totalProducts' => $totalProducts,
+        'totalPages' => $totalPages,
+        'page' => $page,
+    ]);
+    exit;
+}
+
 
 require "views/products.view.php";

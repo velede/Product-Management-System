@@ -78,14 +78,16 @@
                 <input type="checkbox" name="stock" id="stock" value="1" checked> In stock
             </div>
             <br>
+            
+            
+            <div class="align-right">
+                    <button class="btn" type="submit">Create</button>
+            </div>
 
             <div class="align-left">
                 <a href="/" class="btn-back-to-products">Back to products</a>
             </div>
 
-            <div class="align-right">
-                    <button class="btn" type="submit">Create</button>
-            </div>
         
     </form>
 

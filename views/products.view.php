@@ -16,6 +16,7 @@
         <form action="/" method="GET" class="search-form">
             <input 
             type="text"
+            id="searchInput"
             name="search"
             placeholder="Search product by name..."
             value="<?= htmlspecialchars($search) ?>"
@@ -47,7 +48,7 @@
                             <th>Stock status</th>
                         </tr>
                     </thead>
-                    <tbody>
+                    <tbody id="productsTableBody">
                         <?php foreach ($products as $product): ?>
                             <tr>
                                 <td>
@@ -95,4 +96,77 @@
         </div>
     </div>
 </body>
+
+<script>
+const searchInput = document.getElementById('searchInput');
+const tableBody = document.getElementById('productsTableBody');
+let timer = null;
+
+function escapeHtml(value) {
+    const div = document.createElement('div');
+    div.textContent = value ?? '';
+    return div.innerHTML;
+}
+
+function renderRows(products) {
+    if (!products.length) {
+        tableBody.innerHTML = '<tr><td colspan="6">No products found</td></tr>';
+        return;
+    }
+
+    tableBody.innerHTML = products.map((product) => {
+
+        const name = escapeHtml(product.name ?? '');
+        const description = escapeHtml(product.description ?? '');
+        const price = escapeHtml(String(product.price ?? ''));
+        const availabilityDate = escapeHtml(product.availability_date ?? '');
+        const image = product.image ? String(product.image).replace(/^\/+/, '') : '';
+        let imageHtml;
+        if(image){
+            imageHtml = `<img src="/${escapeHtml(image)}" alt="${name}" class="product-img">`;
+        }else{
+            imageHtml = 'No image';
+        }
+        const inStock = Boolean(Number(product.stock));
+
+        let badgeClass;
+        let stockText;
+
+
+        if(inStock){
+            badgeClass = 'in-stock';
+            stockText = 'In stock';
+        }else{
+            badgeClass = 'out-of-stock';
+            stockText = 'Out of stock';
+        }
+
+        return `
+            <tr>
+                <td><a href="/product?id=${Number(product.id)}">${name}</a></td>
+                <td>${description}</td>
+                <td>${price}</td>
+                <td>${imageHtml}</td>
+                <td>${availabilityDate}</td>
+                <td><span class="badge ${badgeClass}">${stockText}</span></td>
+            </tr>
+        `;
+    }).join('');
+}
+
+searchInput.addEventListener('input', () => {
+    clearTimeout(timer);
+    timer = setTimeout(async () => {
+        const query = encodeURIComponent(searchInput.value.trim());
+        const response = await fetch(`/?ajax=1&search=${query}`, {
+            headers: { 'X-Requested-With': 'XMLHttpRequest' }
+        });
+
+        if (!response.ok)
+            return;
+        const data = await response.json();
+        renderRows(data.products);
+    }, 200);
+});
+</script>
 </html>
